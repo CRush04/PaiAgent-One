@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Flow Canvas */
+.flow-canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+}
+
+.react-flow__background {
+  background: #0f172a;
+}
+
+.react-flow__node {
+  cursor: pointer;
+}
+
+/* Custom Node Styles */
+.pai-node {
+  border-radius: 12px;
+  min-width: 200px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.2s, transform 0.2s;
+  overflow: hidden;
+}
+
+.pai-node:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+
+.pai-node.selected {
+  box-shadow: 0 0 0 2px #60a5fa, 0 8px 30px rgba(96, 165, 250, 0.2);
+}
+
+.pai-node-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pai-node-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.pai-node-body {
+  padding: 10px 14px 12px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pai-node-field {
+  margin-bottom: 8px;
+}
+
+.pai-node-field:last-child {
+  margin-bottom: 0;
+}
+
+.pai-node-field-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pai-node-field-value {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 4px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+/* Status indicator on node */
+.node-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: auto;
+}
+
+.node-status-dot.pending { background: #64748b; }
+.node-status-dot.running {
+  background: #f59e0b;
+  animation: pulse 1s infinite;
+}
+.node-status-dot.success { background: #10b981; }
+.node-status-dot.failed { background: #ef4444; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Edge styles */
+.react-flow__edge-path {
+  stroke: #475569;
+  stroke-width: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+}

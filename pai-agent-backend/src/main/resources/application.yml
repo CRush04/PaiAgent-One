@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pai-agent-backend
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:sk-placeholder}
+      base-url: ${OPENAI_BASE_URL:https://api.deepseek.com}
+      chat:
+        options:
+          model: ${AI_MODEL:deepseek-chat}
+          temperature: 0.7
+          max-tokens: 2048
+
+volcengine:
+  tts:
+    app-id: ${VOLCENGINE_TTS_APP_ID:your-app-id}
+    access-token: ${VOLCENGINE_TTS_ACCESS_TOKEN:your-access-token}
+    cluster: volcano_tts
+    default-voice-type: zh_female_cancan_mars_bigtts
+    default-encoding: mp3
+    default-speed-ratio: 1.0
+    api-url: https://openspeech.bytedance.com/api/v1/tts
+
+logging:
+  level:
+    com.pai.agent: DEBUG
+    org.springframework.ai: INFO
